@@ -1,7 +1,8 @@
 ---
-title: "Seokhwan Lee"
+title: Seokhwan Lee
 group: phd
-role: "Ph.D. candidate"
+photo: assets/uploads/seokhwan-lee.jpg
+role: Ph.D. candidate
 email: shlee@spa.hanyang.ac.kr
 order: 10
 ---
