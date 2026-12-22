@@ -16,7 +16,7 @@ hero: true
 <div class="ground">
 {% if d.intro and d.intro != "" %}<section class="wrap about">{{ d.intro | markdownify }}</section>{% endif %}
 
-{% if d.photo and d.photo != "" %}<figure class="wrap photo"><img src="{{ d.photo }}" alt="{{ d.photo_caption | default: "Members of the lab" | escape }}" width="1800" height="1100">{% if d.photo_caption and d.photo_caption != "" %}<figcaption>{{ d.photo_caption }}</figcaption>{% endif %}</figure>{% elsif site.draft %}<div class="wrap photo"><div class="slot">Lab photo goes here</div></div>{% endif %}
+{% if d.photo and d.photo != "" %}<figure class="wrap photo"><img src="{{ d.photo }}" alt="{{ d.photo_caption | default: "Members of the lab" | escape }}" width="1800" height="1100">{% if d.photo_caption and d.photo_caption != "" %}<figcaption>{{ d.photo_caption }}</figcaption>{% endif %}</figure>{% endif %}
 {% include sections.html list=d.sections place="top" %}
 </div>
 
