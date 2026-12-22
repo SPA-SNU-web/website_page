@@ -1,7 +1,8 @@
 ---
-title: "Jongbum Park"
+title: Jongbum Park
 group: parttime
-role: "KETI"
+photo: assets/uploads/jongbum-park.png
+role: KETI
 email: active76@hanyang.ac.kr
 order: 340
 ---
