@@ -1,7 +1,8 @@
 ---
-title: "Geonho Bang"
+title: Geonho Bang
 group: phd
-role: "Ph.D. candidate"
+photo: assets/uploads/geonho-bang.jpg
+role: Ph.D. candidate
 email: ghbang@adr.snu.ac.kr
 order: 70
 ---
