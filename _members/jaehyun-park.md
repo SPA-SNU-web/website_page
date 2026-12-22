@@ -1,7 +1,8 @@
 ---
-title: "Jaehyun Park"
+title: Jaehyun Park
 group: phd
-role: "Ph.D. candidate"
+photo: assets/uploads/jaehyun-park.jpg
+role: Ph.D. candidate
 email: jhpark@adr.snu.ac.kr
 order: 120
 ---
