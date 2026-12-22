@@ -1,7 +1,8 @@
 ---
-title: "Jiyong Oh"
+title: Jiyong Oh
 group: phd
-role: "M.S. candidate"
+photo: assets/uploads/jiyong-oh.jpg
+role: M.S. candidate
 email: jyoh@adr.snu.ac.kr
 order: 230
 ---
