@@ -3,6 +3,6 @@ title: Jiyong Oh
 group: phd
 photo: assets/uploads/jiyong-oh.jpg
 role: M.S. candidate
-email: jyoh@adr.snu.ac.kr
+email: jyoh@spa.snu.ac.kr
 order: 230
 ---
