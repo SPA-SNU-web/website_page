@@ -1,7 +1,8 @@
 ---
-title: "Kyungchae Lee"
+title: Kyungchae Lee
 group: phd
-role: "Ph.D. candidate"
+photo: assets/uploads/kyungchae-lee.jpg
+role: Ph.D. candidate
 email: kclee@adr.snu.ac.kr
 order: 100
 ---
