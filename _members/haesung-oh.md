@@ -1,7 +1,8 @@
 ---
-title: "Haesung Oh"
+title: Haesung Oh
 group: phd
-role: "Ph.D. candidate"
+photo: assets/uploads/haesung-oh.jpg
+role: Ph.D. candidate
 email: hsoh@adr.snu.ac.kr
 order: 150
 ---
