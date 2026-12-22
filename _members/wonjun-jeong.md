@@ -1,7 +1,8 @@
 ---
-title: "Wonjun Jeong"
+title: Wonjun Jeong
 group: phd
-role: "M.S. candidate"
+photo: assets/uploads/wonjun-jeong.jpg
+role: M.S. candidate
 email: wjjeong@adr.snu.ac.kr
 order: 250
 ---
