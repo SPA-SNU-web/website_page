@@ -1,7 +1,8 @@
 ---
-title: "Gyuhee Park"
+title: Gyuhee Park
 group: parttime
-role: "SK Telecom"
+photo: assets/uploads/gyuhee-park.png
+role: SK Telecom
 email: ghpark@spa.hanyang.ac.kr
 order: 330
 ---
