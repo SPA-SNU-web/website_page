@@ -3,20 +3,20 @@ layout: default
 title: Members
 nav: Members
 ---
-<section class="head"><div class="wrap"><h1>Members</h1><p><a href="faculty.html">Prof. Jun Won Choi</a> leads the lab.</p></div></section>
+{% assign d = site.data.members %}
+{% include head.html d=d %}
+{% include sections.html list=d.sections place="top" %}
 <div class="wrap people">
-  {% assign all = site.members | sort: "order" %}
-  <h2>Ph.D. and joint M.S.–Ph.D. students</h2>
-  <ul>{% assign g = all | where: "group", "phd" %}{% for m in g %}{% include person.html m=m %}{% endfor %}</ul>
-  {% assign g = all | where: "group", "ms" %}{% if g.size > 0 %}<h2>M.S. students</h2>
-  <ul>{% for m in g %}{% include person.html m=m %}{% endfor %}</ul>{% endif %}
-  {% assign g = all | where: "group", "parttime" %}{% if g.size > 0 %}<h2>Part-time students</h2>
-  <ul>{% for m in g %}{% include person.html m=m %}{% endfor %}</ul>{% endif %}
+  {% include group.html id="postdoc" title=d.title_postdoc %}
+  {% include group.html id="phd" title=d.title_phd %}
+  {% include group.html id="ms" title=d.title_ms %}
+  {% include group.html id="intern" title=d.title_intern %}
+  {% include group.html id="parttime" title=d.title_parttime %}
 </div>
-<section class="wrap alumni">
-  <h2>Alumni</h2>
-  <h3>Ph.D.</h3>
-  <ul>{% for a in site.data.alumni.phd %}{% include alum.html a=a %}{% endfor %}</ul>
-  <h3>M.S.</h3>
-  <ul>{% for a in site.data.alumni.ms %}{% include alum.html a=a %}{% endfor %}</ul>
-</section>
+{% if site.data.alumni.groups.size > 0 %}<section class="wrap alumni">
+  <h2>{{ d.title_alumni | default: "Alumni" }}</h2>
+  {% for g in site.data.alumni.groups %}{% if g.people.size > 0 %}<h3>{{ g.title }}</h3>
+  <ul>{% for a in g.people %}{% include alum.html a=a %}{% endfor %}</ul>{% endif %}
+  {% endfor %}
+</section>{% endif %}
+{% include sections.html list=d.sections place="bottom" %}

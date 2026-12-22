@@ -1,0 +1,7 @@
+{% for s in include.list %}{% assign place = s.place | default: "bottom" %}{% if place == include.place and s.hide != true %}{% assign t = s.title | default: "" %}{% assign b = s.body | default: "" %}
+<section class="extra {{ s.kind }}{% if s.side == "left" %} flip{% endif %}"><div class="wrap">
+  {% if s.kind == "photos" %}{% if t != "" %}<h2>{{ t }}</h2>{% endif %}
+  <figure><div class="shots c{{ s.columns | default: 1 }}">{% for i in s.images %}<img src="{{ i }}" alt="{{ s.caption | default: s.title | escape }}" loading="lazy">{% endfor %}</div>{% if s.caption and s.caption != "" %}<figcaption>{{ s.caption }}</figcaption>{% endif %}</figure>
+  {% else %}<div class="txt">{% if t != "" %}<h2>{{ t }}</h2>{% endif %}{% if b != "" %}<div class="rich">{{ b | markdownify }}</div>{% endif %}</div>{% if s.kind == "text_photo" and s.image and s.image != "" %}
+  <img src="{{ s.image }}" alt="{{ s.title | escape }}" loading="lazy">{% endif %}{% endif %}
+</div></section>{% endif %}{% endfor %}

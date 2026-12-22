@@ -1,4 +1,4 @@
 {% assign m = include.m %}<li class="person">
   {% if m.photo and m.photo != "" %}<img src="{{ m.photo }}" alt="" width="400" height="480" loading="lazy">{% else %}{% assign w = m.title | split: " " %}<span class="ph" aria-hidden="true">{% for x in w %}{{ x | slice: 0 }}{% endfor %}</span>{% endif %}
-  <div><h3>{{ m.title }}{% if m.position %} <span>{{ m.position }}</span>{% endif %}</h3><p>{{ m.role }}</p>{% if m.email %}<a href="mailto:{{ m.email }}">{{ m.email }}</a>{% endif %}</div>
+  <div><h3>{{ m.title }}{% if m.position and m.position != "" %} <span>{{ m.position }}</span>{% endif %}</h3><p>{{ m.role }}</p>{% if m.email and m.email != "" %}<a href="mailto:{{ m.email }}">{{ m.email }}</a>{% endif %}</div>
 </li>

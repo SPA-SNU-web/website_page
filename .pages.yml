@@ -1,74 +1,298 @@
-# Pages CMS (https://pagescms.org) 편집 화면 설정
+# Pages CMS (https://app.pagescms.org) 편집 화면 설정
+# 양식에 새 칸을 추가하려면 여기와 해당 페이지의 템플릿(.html)을 함께 고쳐야 합니다.
 media:
   input: assets/uploads
   output: assets/uploads
+  categories: [image, document]
+  rename: safe
+  maxsize: 5MB
+
+settings:
+  content:
+    merge: true
+
+components:
+  # 모든 페이지에서 함께 쓰는 "추가 내용"
+  sections:
+    type: block
+    label: 추가 내용
+    description: "글이나 사진을 원하는 만큼 넣고, 순서를 바꾸거나 지울 수 있습니다."
+    list:
+      collapsible: { collapsed: true, summary: "{index}. {title}" }
+    blockKey: kind
+    blocks:
+      - name: text
+        label: 글
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: body, label: 내용, type: rich-text }
+          - { name: place, component: place }
+          - { name: hide, component: hide }
+      - name: photos
+        label: 사진 (여러 장 가능)
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: images, label: 사진, type: image, options: { multiple: true } }
+          - { name: caption, label: 사진 설명, type: string }
+          - name: columns
+            label: 한 줄에 놓을 사진 수
+            type: select
+            default: "1"
+            options: { values: [ { value: "1", label: 1장 }, { value: "2", label: 2장 }, { value: "3", label: 3장 } ] }
+          - { name: place, component: place }
+          - { name: hide, component: hide }
+      - name: text_photo
+        label: 글과 사진 나란히
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: body, label: 내용, type: rich-text }
+          - { name: image, label: 사진, type: image }
+          - name: side
+            label: 사진 위치
+            type: select
+            default: right
+            options: { values: [ { value: right, label: 글 오른쪽 }, { value: left, label: 글 왼쪽 } ] }
+          - { name: place, component: place }
+          - { name: hide, component: hide }
+  place:
+    type: select
+    label: 페이지에서의 위치
+    default: bottom
+    options: { values: [ { value: bottom, label: 기존 내용 아래 }, { value: top, label: 기존 내용 위 } ] }
+  hide:
+    type: boolean
+    label: 숨기기
+    description: 켜면 지우지 않고 홈페이지에서만 감춥니다.
+    default: false
+  heading:
+    type: string
+    label: 페이지 제목
+  lead:
+    type: rich-text
+    label: 제목 아래 소개 글
+    description: 비워 두면 표시되지 않습니다.
+    options: { media: false }
+  page_header:
+    type: image
+    label: 이 페이지만의 머리 그림
+    description: "비워 두면 '공통'에 있는 머리 그림이 나옵니다."
 
 content:
-  - name: publications
-    label: 논문 (Publications)
-    type: collection
-    path: _publications
-    filename: "{fields.year}-{primary}.md"
-    view:
-      primary: title
-      fields: [title, venue, year]
-      sort: [year, title]
-      search: [title, authors, venue]
-      default: { sort: year, order: desc }
+  - name: home
+    label: Home
+    type: file
+    path: _data/home.yml
+    operations: { create: false, delete: false }
     fields:
-      - { name: title, label: 제목, type: string, required: true }
-      - { name: authors, label: "저자 (공동 1저자 뒤에 *, 교신저자 뒤에 †)", type: string, required: true }
-      - { name: venue, label: "학회·저널 약칭 (예: CVPR, RA-L, arXiv)", type: string, required: true }
-      - { name: year, label: 연도, type: number, required: true }
-      - { name: month, label: "월 (1–12, 같은 해 안에서 정렬용)", type: number }
-      - name: type
-        label: 종류
-        type: select
-        required: true
-        options: { values: [conference, journal, preprint] }
-      - { name: details, label: "정식 이름, 권·호·쪽, 날짜", type: string }
-      - { name: award, label: "수상·발표 구분 (예: Oral, Highlight)", type: string }
-      - { name: pdf, label: "Paper 버튼 링크", type: string }
-      - { name: project, label: "Project 버튼 링크", type: string }
-      - { name: project_on, label: "Project 버튼 켜기", type: boolean, default: true }
-      - { name: code, label: "Code 버튼 링크", type: string }
+      - { name: headline, label: 큰 제목 첫 줄, type: string }
+      - { name: headline_2, label: 큰 제목 둘째 줄, type: string }
+      - { name: tagline, label: 큰 제목 아래 한 줄 소개, type: text }
+      - { name: intro, label: 연구실 소개 글, type: rich-text, description: "첫 문단은 크게, 다음 문단부터는 조금 작게 나옵니다." }
+      - { name: photo, label: 단체 사진, type: image, description: "가로로 긴 사진이 좋습니다. 18:11 비율로 잘려서 보입니다." }
+      - { name: photo_caption, label: 단체 사진 설명, type: string }
+      - { name: show_research, label: 연구 분야 그림 세 칸 보이기, type: boolean, default: true, description: "그림과 제목은 'Research'에서 고칩니다." }
+      - { name: sections, component: sections }
 
-  - name: members
-    label: 멤버 (Members)
-    type: collection
-    path: _members
-    filename: "{primary}.md"
-    view:
-      primary: title
-      fields: [title, group, role]
-      sort: [order, title]
-      search: [title]
-      default: { sort: order, order: asc }
+  - name: faculty
+    label: Faculty
+    type: file
+    path: _data/faculty.yml
+    operations: { create: false, delete: false }
     fields:
-      - { name: title, label: 영문 이름, type: string, required: true }
-      - name: group
-        label: 구분
-        type: select
-        required: true
-        options: { values: [phd, ms, parttime] }
-      - { name: position, label: "직책 (있을 때만, 예: Lab Representative)", type: string }
-      - { name: role, label: "직함 또는 소속 (예: Ph.D. candidate)", type: string }
+      - { name: heading, component: heading }
+      - { name: lead, component: lead }
+      - { name: photo, label: 교수님 사진, type: image, description: "세로 사진이 좋습니다. 4:5 비율로 잘려서 보입니다." }
+      - { name: prefix, label: "호칭 (예: Dr.)", type: string }
+      - { name: name, label: 이름, type: string, required: true }
+      - { name: position, label: 직함, type: string }
+      - { name: affiliations, label: 소속, type: string, list: true }
       - { name: email, label: 이메일, type: string }
-      - { name: photo, label: 사진 (정사각형 권장), type: image }
-      - { name: order, label: 표시 순서 (작을수록 위), type: number }
+      - { name: phone, label: 전화, type: string }
+      - { name: office, label: 연구실 위치, type: string }
+      - name: links
+        label: "링크 버튼 (Google Scholar 등)"
+        type: object
+        list: true
+        fields:
+          - { name: label, label: 버튼 글자, type: string }
+          - { name: url, label: 주소, type: string }
+      - { name: bio_title, label: 소개 글 제목, type: string }
+      - { name: bio, label: 소개 글, type: rich-text }
+      - name: lists
+        label: "이력 목록 (Education, Experience, Activity 등)"
+        type: object
+        description: "'Awards'처럼 새 목록을 추가하거나, 통째로 지울 수 있습니다."
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: 목록 제목, type: string }
+          - name: items
+            label: 항목
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{when}  {what}" }
+            fields:
+              - { name: when, label: "기간 또는 학위 (예: 2024–present)", type: string }
+              - { name: what, label: 내용, type: text }
+      - { name: header_image, component: page_header }
+      - { name: sections, component: sections }
+
+  - name: members-group
+    label: Members
+    type: group
+    items:
+      - name: members
+        label: 멤버
+        type: collection
+        path: _members
+        filename: "{primary}.md"
+        view:
+          primary: title
+          fields: [title, group, role]
+          sort: [order, title]
+          search: [title, role]
+          default: { sort: order, order: asc }
+        fields:
+          - { name: title, label: 영문 이름, type: string, required: true }
+          - name: group
+            label: 구분
+            type: select
+            required: true
+            default: phd
+            options:
+              values:
+                - { value: postdoc, label: 박사후연구원 }
+                - { value: phd, label: 박사·석박통합 }
+                - { value: ms, label: 석사 }
+                - { value: intern, label: 학부 인턴 }
+                - { value: parttime, label: 파트타임 }
+          - { name: photo, label: 사진, type: image, description: "세로 5:6 비율로 잘려서 보입니다. 비워 두면 이름 머리글자가 나옵니다." }
+          - { name: position, label: "직책 (있을 때만, 예: Lab Representative)", type: string }
+          - { name: role, label: "과정 또는 소속 (예: Ph.D. candidate)", type: string }
+          - { name: email, label: 이메일, type: string }
+          - { name: order, label: "표시 순서 (작을수록 앞, 비우면 맨 뒤)", type: number }
+      - name: alumni
+        label: 졸업생
+        type: file
+        path: _data/alumni.yml
+        operations: { create: false, delete: false }
+        fields:
+          - name: groups
+            label: 졸업생 구분
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, label: "제목 (예: Ph.D.)", type: string }
+              - name: people
+                label: 사람
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{name}  {now}" }
+                fields:
+                  - { name: name, label: 영문 이름, type: string, required: true }
+                  - { name: year, label: "졸업 시기 (예: Fall 2025)", type: string }
+                  - { name: now, label: 현재 소속, type: string }
+      - name: members-page
+        label: 페이지 제목과 추가 내용
+        type: file
+        path: _data/members.yml
+        operations: { create: false, delete: false }
+        fields:
+          - { name: heading, component: heading }
+          - { name: lead, component: lead }
+          - { name: title_postdoc, label: 박사후연구원 묶음의 제목, type: string }
+          - { name: title_phd, label: 박사·석박통합 묶음의 제목, type: string }
+          - { name: title_ms, label: 석사 묶음의 제목, type: string }
+          - { name: title_intern, label: 학부 인턴 묶음의 제목, type: string }
+          - { name: title_parttime, label: 파트타임 묶음의 제목, type: string }
+          - { name: title_alumni, label: 졸업생 묶음의 제목, type: string }
+          - { name: header_image, component: page_header }
+          - { name: sections, component: sections }
+
+  - name: research
+    label: Research
+    type: file
+    path: _data/research.yml
+    operations: { create: false, delete: false }
+    fields:
+      - { name: heading, component: heading }
+      - { name: lead, component: lead }
+      - name: areas
+        label: 연구 분야
+        type: object
+        description: "그림과 제목은 Home에도 함께 나옵니다."
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: 제목, type: string, required: true }
+          - { name: image, label: 그림, type: image, description: "가로로 긴 그림이 좋습니다 (3:2)." }
+          - { name: text, label: 설명 글 (선택), type: rich-text }
+          - { name: topics, label: 세부 주제, type: string, list: true }
+      - { name: header_image, component: page_header }
+      - { name: sections, component: sections }
+
+  - name: publications-group
+    label: Publications
+    type: group
+    items:
+      - name: publications
+        label: 논문
+        type: collection
+        path: _publications
+        filename: "{fields.year}-{primary}.md"
+        view:
+          primary: title
+          fields: [title, venue, year]
+          sort: [year, title]
+          search: [title, authors, venue]
+          default: { sort: year, order: desc }
+        fields:
+          - { name: title, label: 제목, type: string, required: true }
+          - { name: authors, label: 저자, type: text, required: true, description: "공동 1저자 이름 뒤에는 `*`, 교신저자 뒤에는 `†`를 붙입니다." }
+          - { name: venue, label: "학회·저널 약칭 (예: CVPR, RA-L, arXiv)", type: string, required: true }
+          - { name: year, label: 연도, type: number, required: true }
+          - { name: month, label: "월 (1–12, 같은 해 안에서 정렬용)", type: number }
+          - name: type
+            label: 종류
+            type: select
+            required: true
+            default: conference
+            options:
+              values:
+                - { value: conference, label: 학회 }
+                - { value: journal, label: 저널 }
+                - { value: preprint, label: arXiv 등 프리프린트 }
+          - { name: details, label: "정식 이름, 권·호·쪽, 날짜", type: text }
+          - { name: award, label: "수상·발표 구분 (예: Oral, Highlight)", type: string }
+          - { name: pdf, label: Paper 버튼 링크, type: string }
+          - { name: project, label: Project 버튼 링크, type: string }
+          - { name: project_on, label: Project 버튼 켜기, type: boolean, default: true, description: "끄면 주소는 남고 버튼만 사라집니다." }
+          - { name: code, label: Code 버튼 링크, type: string }
+          - { name: image, label: 대표 그림 (선택), type: image, description: "넣으면 학회 이름 아래에 작게 나옵니다." }
+      - name: publications-page
+        label: 페이지 제목과 추가 내용
+        type: file
+        path: _data/publications.yml
+        operations: { create: false, delete: false }
+        fields:
+          - { name: heading, component: heading }
+          - { name: lead, component: lead }
+          - { name: open_from, label: 펼쳐 둘 첫 연도, type: number, description: "이보다 오래된 논문은 접힌 묶음에 들어갑니다." }
+          - { name: header_image, component: page_header }
+          - { name: sections, component: sections }
 
   - name: site
-    label: 첫 화면 문구와 연락처
+    label: 공통 (이름, 로고, 연락처)
     type: file
     path: _data/site.yml
+    operations: { create: false, delete: false }
     fields:
-      - { name: headline, label: 첫 화면 제목 첫 줄, type: string }
-      - { name: headline_2, label: 첫 화면 제목 둘째 줄, type: string }
-      - { name: tagline, label: 첫 화면 한 줄 소개, type: text }
-      - { name: intro, label: 연구실 소개, type: text }
-      - { name: invite, label: "인턴·문의 안내", type: text }
-      - { name: photo, label: "단체 사진 (가로 18:11 비율 권장)", type: image }
-      - { name: photo_caption, label: 사진 설명, type: string }
-      - { name: email, label: 이메일, type: string }
+      - { name: name, label: 연구실 정식 이름, type: string, required: true, description: 맨 아래와 브라우저 탭에 나옵니다. }
+      - { name: brand, label: 왼쪽 위 로고 옆 글자, type: string }
+      - { name: logo, label: 로고 그림, type: image, description: "비워 두면 지금의 기본 로고가 나옵니다. 짙은 남색 위에 놓이므로 밝은 로고가 좋습니다." }
+      - { name: header_image, label: 안쪽 페이지 공통 머리 그림, type: image }
+      - { name: university, label: 학교 이름, type: string }
       - { name: address, label: 주소, type: text }
-      - { name: publications_open_from, label: "논문 목록에서 펼쳐 둘 첫 연도 (그 전은 접힘)", type: number }
+      - { name: email, label: 이메일, type: string }
+      - { name: description, label: 검색 결과에 나올 소개 문장, type: text }

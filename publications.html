@@ -4,8 +4,9 @@ title: Publications
 nav: Publications
 ---
 {% assign years = site.publications | group_by: "year" | sort: "name" | reverse %}
-{% assign from = site.data.site.publications_open_from | default: 2023 | plus: 0 %}
-<section class="head"><div class="wrap"><h1>Publications</h1></div></section>
+{% assign d = site.data.publications %}{% assign from = d.open_from | default: 2023 | plus: 0 %}
+{% include head.html d=d %}
+{% include sections.html list=d.sections place="top" %}
 <div class="filter"><div class="wrap">
   <input type="search" id="q" placeholder="Search title, author or venue" aria-label="Search publications" autocomplete="off">
   <div class="seg" role="group" aria-label="Type">
@@ -25,3 +26,4 @@ nav: Publications
   </details>{% endif %}
   <p class="none" id="none" hidden>No papers match. Try a shorter word, or choose All.</p>
 </div>
+{% include sections.html list=d.sections place="bottom" %}

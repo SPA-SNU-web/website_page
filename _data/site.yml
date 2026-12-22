@@ -1,10 +1,7 @@
-headline: "SNU Physical AI (SPA)"
-headline_2: "Laboratory"
-tagline: "We teach machines to see, reason and move through the physical world."
-intro: "Our research group is a frontier dedicated to pushing the boundaries of physical AI in autonomous driving and robotics field. We warmly welcome passionate individuals who want to share our vision and look forward to collaborating as a team."
-invite: "If you are interested in experiencing our Lab, you can apply for a summer or winter undergraduate internship. For inquiries, please contact junwchoi@snu.ac.kr."
-photo: ""
-photo_caption: ""
+name: SNU Physical AI Laboratory
+brand: SNU Physical AI Lab
+university: Seoul National University
+address: Room 318, Building 220, Seoul National University, 1 Gwanak-ro, Gwanak-gu, Seoul, Korea
 email: junwchoi@snu.ac.kr
-address: "Room 318, Building 220, Seoul National University, 1 Gwanak-ro, Gwanak-gu, Seoul, Korea"
-publications_open_from: 2023
+header_image: assets/uploads/header.jpg
+description: Physical AI for autonomous driving and robotics. Department of Electrical and Computer Engineering, Seoul National University.

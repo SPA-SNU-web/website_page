@@ -1,0 +1,2 @@
+{% assign g = site.members | where: "group", include.id | sort: "order", "last" %}{% if g.size > 0 %}<h2>{{ include.title }}</h2>
+  <ul>{% for m in g %}{% include person.html m=m %}{% endfor %}</ul>{% endif %}

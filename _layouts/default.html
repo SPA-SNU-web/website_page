@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<title>{% assign lab = site.data.site %}{% assign lab_name = lab.name | default: site.title %}{% if page.title %}{{ page.title }} | {% endif %}{{ lab_name }}</title>
+<meta name="description" content="{{ lab.description | default: site.description | escape }}">
 {% if site.draft %}<meta name="robots" content="noindex">{% endif %}
 <meta name="theme-color" content="#0e0f6b">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <body{% if page.hero %} class="over"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27a13 13 0 0 1 26 0M8 27a8 8 0 0 1 16 0" /><circle cx="16" cy="26" r="3"/></svg>SNU Physical AI Lab</a>
+  <a class="brand" href="index.html">{% if lab.logo and lab.logo != "" %}<img src="{{ lab.logo }}" alt="">{% else %}<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27a13 13 0 0 1 26 0M8 27a8 8 0 0 1 16 0" /><circle cx="16" cy="26" r="3"/></svg>{% endif %}{{ lab.brand | default: lab_name }}</a>
   <nav aria-label="Main">
     {% assign links = "Home,Faculty,Members,Research,Publications" | split: "," %}{% for l in links %}{% assign f = l | downcase | append: ".html" %}{% if l == "Home" %}{% assign f = "index.html" %}{% endif %}<a href="{{ f }}"{% if page.nav == l %} aria-current="page"{% endif %}>{{ l }}</a>
     {% endfor %}
@@ -25,8 +25,8 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p class="big">{{ site.title }}</p>
-    <div><p>Seoul National University</p><p>{{ site.data.site.address }}</p><p><a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></p></div>
+    <p class="big">{{ lab_name }}</p>
+    <div>{% if lab.university and lab.university != "" %}<p>{{ lab.university }}</p>{% endif %}{% if lab.address and lab.address != "" %}<p>{{ lab.address }}</p>{% endif %}{% if lab.email and lab.email != "" %}<p><a href="mailto:{{ lab.email }}">{{ lab.email }}</a></p>{% endif %}</div>
   </div>
 </footer>
 <script src="assets/main.js"></script>

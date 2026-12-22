@@ -1,5 +1,5 @@
 {% assign p = include.p %}<li class="paper" data-type="{{ p.type }}">
-  <p class="venue"><span>{{ p.venue }}</span>{% if p.award %} <b>{{ p.award }}</b>{% endif %}</p>
+  <p class="venue"><span>{{ p.venue }}</span>{% if p.award %} <b>{{ p.award }}</b>{% endif %}{% if p.image and p.image != "" %}<img src="{{ p.image }}" alt="" loading="lazy">{% endif %}</p>
   <div>
     <h3>{{ p.title }}</h3>
     <p class="by">{{ p.authors | replace: "*", "<sup>*</sup>" | replace: "†", "<sup>†</sup>" }}</p>

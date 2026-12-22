@@ -4,25 +4,27 @@ title: Faculty
 nav: Faculty
 ---
 {% assign f = site.data.faculty %}
-<section class="head"><div class="wrap"><h1>Faculty</h1></div></section>
+{% include head.html d=f %}
+{% include sections.html list=f.sections place="top" %}
 <section class="wrap prof">
   <aside>
-    {% if f.photo != "" %}<img src="{{ f.photo }}" alt="Portrait of {{ f.name }}" width="640" height="800">{% else %}<div class="portrait" aria-hidden="true">{% assign w = f.name | split: " " %}{% for x in w %}{{ x | slice: 0 }}{% endfor %}</div>{% endif %}
+    {% if f.photo and f.photo != "" %}<img src="{{ f.photo }}" alt="Portrait of {{ f.name }}" width="640" height="800">{% else %}<div class="portrait" aria-hidden="true">{% assign w = f.name | split: " " %}{% for x in w %}{{ x | slice: 0 }}{% endfor %}</div>{% endif %}
     <dl>
-      <dt>Email</dt><dd><a href="mailto:{{ f.email }}">{{ f.email }}</a></dd>
-      <dt>Phone</dt><dd>{{ f.phone }}</dd>
-      <dt>Office</dt><dd>{{ f.office }}</dd>
+      {% if f.email and f.email != "" %}<dt>Email</dt><dd><a href="mailto:{{ f.email }}">{{ f.email }}</a></dd>{% endif %}
+      {% if f.phone and f.phone != "" %}<dt>Phone</dt><dd>{{ f.phone }}</dd>{% endif %}
+      {% if f.office and f.office != "" %}<dt>Office</dt><dd>{{ f.office }}</dd>{% endif %}
     </dl>
-    <a class="btn" href="{{ f.scholar }}">Google Scholar</a>
+    {% if f.links.size > 0 %}<p class="btns">{% for l in f.links %}{% if l.url and l.url != "" %}<a class="btn" href="{{ l.url }}">{{ l.label | default: l.url }}</a>{% endif %}{% endfor %}</p>{% endif %}
   </aside>
   <div>
-    <h2>Dr. {{ f.name }}</h2>
-    <p class="pos">{{ f.position }}</p>
-    <ul class="aff">{% for a in f.affiliations %}<li>{{ a }}</li>{% endfor %}</ul>
-    <h3>Biography</h3>
-    <div class="bio">{% for b in f.bio %}<p>{{ b }}</p>{% endfor %}</div>
-    <h3>Education</h3>{% include when.html l=f.education %}
-    <h3>Experience</h3>{% include when.html l=f.experience %}
-    <h3>Activity</h3>{% include when.html l=f.activity %}
+    <h2>{{ f.prefix }} {{ f.name }}</h2>
+    {% if f.position and f.position != "" %}<p class="pos">{{ f.position }}</p>{% endif %}
+    {% if f.affiliations.size > 0 %}<ul class="aff">{% for a in f.affiliations %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}
+    {% if f.bio and f.bio != "" %}{% if f.bio_title and f.bio_title != "" %}<h3>{{ f.bio_title }}</h3>{% endif %}
+    <div class="bio rich">{{ f.bio | markdownify }}</div>{% endif %}
+    {% for l in f.lists %}{% if l.items.size > 0 %}<h3>{{ l.title }}</h3>
+    <ul class="when">{% for i in l.items %}<li><span>{{ i.when }}</span><span>{{ i.what }}</span></li>{% endfor %}</ul>{% endif %}
+    {% endfor %}
   </div>
 </section>
+{% include sections.html list=f.sections place="bottom" %}

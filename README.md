@@ -9,25 +9,28 @@ Jekyll로 만든 정적 사이트입니다. GitHub Pages가 Jekyll을 자동으�
 - `main` 브랜치의 파일이 바뀌면 GitHub Pages가 다시 빌드하고, 보통 1~2분 뒤 홈페이지에 반영됩니다.
 - 홈페이지가 열리지 않으면 **Settings → Pages → Build and deployment**에서 Source가 **Deploy from a branch**, Branch가 **main / (root)** 인지 확인하세요.
 
-## 내용 고치기
-
-| 고칠 것 | 위치 |
-|---|---|
-| 논문 | `_publications/` 안의 파일 하나가 논문 한 편 |
-| 멤버 | `_members/` 안의 파일 하나가 한 사람 (`group`: phd, ms, parttime) |
-| 졸업생 | `_data/alumni.yml` |
-| 교수님 소개 | `_data/faculty.yml` |
-| 연구 분야 | `_data/research.yml` |
-| 첫 화면 문구, 연락처 | `_data/site.yml` |
-
-- 논문의 `pdf`, `project`, `code`에 주소를 적으면 Paper, Project, Code 버튼이 나옵니다. `project_on: false`로 바꾸면 주소를 지우지 않고 Project 버튼만 숨깁니다.
-- 저자 이름 뒤에 공동 1저자는 `*`, 교신저자는 `†`를 붙입니다. (예: `Konyul Park*, Daehun Kim*, and Jun Won Choi†`)
-- 첫 화면 단체 사진은 `assets/uploads/`에 넣고 `_data/site.yml`의 `photo`에 경로를 적습니다. 비워 두면 초안에서는 빈 자리가 보이고, 정식 공개 후에는 자리가 사라집니다.
-- 사진은 `assets/uploads/`에 넣고 `photo: assets/uploads/파일이름.jpg`로 적습니다. 사진이 없으면 이름 머리글자가 나옵니다.
-
 ## 양식으로 고치기 (Pages CMS)
 
-`.pages.yml`에 편집 화면이 설정되어 있습니다. [app.pagescms.org](https://app.pagescms.org)에 GitHub으로 로그인해 이 저장소를 연결하고, Collaborators에서 교수님을 이메일로 초대하면 GitHub 계정 없이 논문과 멤버를 고칠 수 있습니다.
+[app.pagescms.org](https://app.pagescms.org)에 GitHub으로 로그인해 이 저장소를 열면 왼쪽에 메뉴가 나옵니다. Collaborators에서 이메일로 초대하면 GitHub 계정 없이도 고칠 수 있습니다.
+
+| 메뉴 | 고칠 수 있는 것 | 파일 |
+|---|---|---|
+| Home | 큰 제목, 소개 글, 단체 사진 | `_data/home.yml` |
+| Faculty | 사진, 소개 글, 연락처, 링크, 이력 목록 | `_data/faculty.yml` |
+| Members → 멤버 | 한 사람씩 추가·삭제, 사진 | `_members/` |
+| Members → 졸업생 | 졸업생 명단 | `_data/alumni.yml` |
+| Members → 페이지 제목과 추가 내용 | 제목과 묶음 이름 | `_data/members.yml` |
+| Research | 연구 분야, 그림, 세부 주제 | `_data/research.yml` |
+| Publications → 논문 | 한 편씩 추가·삭제, 링크, 대표 그림 | `_publications/` |
+| Publications → 페이지 제목과 추가 내용 | 제목, 펼쳐 둘 첫 연도 | `_data/publications.yml` |
+| 공통 | 연구실 이름, 로고, 머리 그림, 연락처 | `_data/site.yml` |
+
+- 모든 페이지에 **추가 내용** 칸이 있습니다. 글, 사진, 글과 사진 나란히 중에서 골라 원하는 만큼 넣고, 순서를 바꾸거나 숨기거나 지울 수 있습니다.
+- 칸을 비우면 그 부분은 홈페이지에서 사라집니다.
+- 그림은 `assets/uploads/`에 저장됩니다. 한 장에 5MB까지이고, 가로 2000px 정도면 충분합니다.
+- 저장하면 보통 1~2분 뒤 홈페이지에 반영됩니다.
+- 논문의 공동 1저자는 이름 뒤에 `*`, 교신저자는 `†`를 붙입니다. (예: `Konyul Park*, Daehun Kim*, and Jun Won Choi†`)
+- 첫 화면 애니메이션, 메뉴 이름, 논문 검색창의 글자는 양식이 아니라 코드에 있습니다.
 
 ## 정식 공개할 때
 

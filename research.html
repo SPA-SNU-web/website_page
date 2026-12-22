@@ -3,12 +3,16 @@ layout: default
 title: Research
 nav: Research
 ---
-<section class="head"><div class="wrap"><h1>Research</h1></div></section>
-<div class="wrap fields">
-  {% for a in site.data.research.areas %}<section id="{{ a.id }}">
-    <img src="{{ a.image }}" alt="" width="1200" height="900">
+{% assign d = site.data.research %}
+{% include head.html d=d %}
+{% include sections.html list=d.sections place="top" %}
+<div class="wrap fields n{{ d.areas.size }}">
+  {% for a in d.areas %}<section id="{{ a.title | slugify }}">
+    {% if a.image and a.image != "" %}<img src="{{ a.image }}" alt="" width="1200" height="900">{% endif %}
     <h2>{{ a.title }}</h2>
-    <ul>{% for t in a.topics %}<li>{{ t }}</li>{% endfor %}</ul>
+    {% if a.text and a.text != "" %}<div class="rich">{{ a.text | markdownify }}</div>{% endif %}
+    {% if a.topics.size > 0 %}<ul>{% for t in a.topics %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
   </section>
   {% endfor %}
 </div>
+{% include sections.html list=d.sections place="bottom" %}
