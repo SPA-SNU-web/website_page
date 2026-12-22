@@ -9,5 +9,13 @@ collections:
     output: false
   members:
     output: false
+  # CMS의 "새 메뉴·페이지"에서 만든 페이지. 파일 이름이 주소가 됩니다 (news.md → news.html)
+  tabs:
+    output: true
+    permalink: /:name.html
+
+defaults:
+  - scope: { path: "", type: tabs }
+    values: { layout: tab }
 
 exclude: [README.md, vendor, Gemfile, Gemfile.lock]

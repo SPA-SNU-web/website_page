@@ -54,6 +54,122 @@ components:
             options: { values: [ { value: right, label: 글 오른쪽 }, { value: left, label: 글 왼쪽 } ] }
           - { name: place, component: place }
           - { name: hide, component: hide }
+      - name: list
+        label: "날짜와 내용 목록 (소식, 수상, 강의 등)"
+        fields:
+          - { name: title, label: 제목, type: string }
+          - name: items
+            label: 항목
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{when}  {what}" }
+            fields:
+              - { name: when, label: "날짜 또는 구분 (예: 2026.12)", type: string }
+              - { name: what, label: 내용, type: text }
+              - { name: link, label: 눌렀을 때 열 주소 (선택), type: string }
+          - { name: place, component: place }
+          - { name: hide, component: hide }
+      - name: cards
+        label: "카드 (프로젝트, 데이터셋 등)"
+        fields:
+          - { name: title, label: 제목, type: string }
+          - name: items
+            label: 카드
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: image, label: 그림, type: image, description: "가로로 긴 그림이 좋습니다 (3:2)." }
+              - { name: title, label: 카드 제목, type: string }
+              - { name: text, label: 설명, type: text }
+              - { name: link, label: 링크 주소 (선택), type: string }
+              - { name: link_label, label: "링크 글자 (비우면 View)", type: string }
+          - { name: place, component: place }
+          - { name: hide, component: hide }
+      - name: video
+        label: 유튜브 영상
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: url, label: 유튜브 주소, type: string, required: true }
+          - { name: caption, label: 영상 설명, type: string }
+          - { name: place, component: place }
+          - { name: hide, component: hide }
+  # 새 페이지용: 위와 같고 "페이지에서의 위치"만 없습니다
+  page_sections:
+    type: block
+    label: 페이지 내용
+    description: "글이나 사진을 원하는 만큼 넣고, 순서를 바꾸거나 지울 수 있습니다."
+    list:
+      collapsible: { collapsed: true, summary: "{index}. {title}" }
+    blockKey: kind
+    blocks:
+      - name: text
+        label: 글
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: body, label: 내용, type: rich-text }
+          - { name: hide, component: hide }
+      - name: photos
+        label: 사진 (여러 장 가능)
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: images, label: 사진, type: image, options: { multiple: true } }
+          - { name: caption, label: 사진 설명, type: string }
+          - name: columns
+            label: 한 줄에 놓을 사진 수
+            type: select
+            default: "1"
+            options: { values: [ { value: "1", label: 1장 }, { value: "2", label: 2장 }, { value: "3", label: 3장 } ] }
+          - { name: hide, component: hide }
+      - name: text_photo
+        label: 글과 사진 나란히
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: body, label: 내용, type: rich-text }
+          - { name: image, label: 사진, type: image }
+          - name: side
+            label: 사진 위치
+            type: select
+            default: right
+            options: { values: [ { value: right, label: 글 오른쪽 }, { value: left, label: 글 왼쪽 } ] }
+          - { name: hide, component: hide }
+      - name: list
+        label: "날짜와 내용 목록 (소식, 수상, 강의 등)"
+        fields:
+          - { name: title, label: 제목, type: string }
+          - name: items
+            label: 항목
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{when}  {what}" }
+            fields:
+              - { name: when, label: "날짜 또는 구분 (예: 2026.12)", type: string }
+              - { name: what, label: 내용, type: text }
+              - { name: link, label: 눌렀을 때 열 주소 (선택), type: string }
+          - { name: hide, component: hide }
+      - name: cards
+        label: "카드 (프로젝트, 데이터셋 등)"
+        fields:
+          - { name: title, label: 제목, type: string }
+          - name: items
+            label: 카드
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: image, label: 그림, type: image, description: "가로로 긴 그림이 좋습니다 (3:2)." }
+              - { name: title, label: 카드 제목, type: string }
+              - { name: text, label: 설명, type: text }
+              - { name: link, label: 링크 주소 (선택), type: string }
+              - { name: link_label, label: "링크 글자 (비우면 View)", type: string }
+          - { name: hide, component: hide }
+      - name: video
+        label: 유튜브 영상
+        fields:
+          - { name: title, label: 제목, type: string }
+          - { name: url, label: 유튜브 주소, type: string, required: true }
+          - { name: caption, label: 영상 설명, type: string }
+          - { name: hide, component: hide }
   place:
     type: select
     label: 페이지에서의 위치
@@ -282,8 +398,35 @@ content:
           - { name: header_image, component: page_header }
           - { name: sections, component: sections }
 
+  - name: tabs
+    label: 새 메뉴·페이지
+    description: "만들면 위쪽 메뉴에 자동으로 추가됩니다."
+    type: collection
+    path: _tabs
+    filename: "{fields.address}.md"
+    view:
+      primary: title
+      fields: [title, address, order, published]
+      sort: [order, title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: "메뉴 이름 (예: News)", type: string, required: true }
+      - name: address
+        label: "주소에 쓸 영문 이름 (예: news)"
+        type: string
+        required: true
+        description: "영문 소문자, 숫자, - 만 쓸 수 있습니다. 처음 만들 때 정해지고, 나중에 바꾸려면 목록에서 파일 이름을 바꿔야 합니다."
+        pattern: { regex: "^(?!(index|home|faculty|members|research|publications)$)[a-z0-9]+(-[a-z0-9]+)*$", message: "영문 소문자, 숫자, - 만 쓸 수 있고, 이미 있는 메뉴의 이름은 쓸 수 없습니다." }
+      - { name: published, label: 공개하기, type: boolean, default: true, description: "끄면 페이지와 메뉴가 모두 사라지고, 내용은 여기에 남습니다." }
+      - { name: show_in_menu, label: 위쪽 메뉴에 보이기, type: boolean, default: true, description: 끄면 주소를 아는 사람만 들어올 수 있습니다. }
+      - { name: order, label: 메뉴 순서, type: number, default: 60, description: "작을수록 왼쪽입니다. 처음 값은 Home 10, Faculty 20, Members 30, Research 40, Publications 50입니다." }
+      - { name: heading, component: heading, description: 비우면 메뉴 이름이 나옵니다. }
+      - { name: lead, component: lead }
+      - { name: header_image, component: page_header }
+      - { name: sections, component: page_sections }
+
   - name: site
-    label: 공통 (이름, 로고, 연락처)
+    label: 공통 (이름, 로고, 메뉴, 연락처)
     type: file
     path: _data/site.yml
     operations: { create: false, delete: false }
@@ -296,3 +439,15 @@ content:
       - { name: address, label: 주소, type: text }
       - { name: email, label: 이메일, type: string }
       - { name: description, label: 검색 결과에 나올 소개 문장, type: text }
+      - name: menu
+        label: "기본 메뉴의 이름과 순서"
+        type: object
+        list:
+          min: 5
+          max: 5
+          collapsible: { collapsed: true, summary: "{order}  {label}" }
+        fields:
+          - { name: page, label: 페이지, type: string, readonly: true }
+          - { name: label, label: 메뉴 이름, type: string, required: true }
+          - { name: order, label: 순서 (작을수록 왼쪽), type: number }
+          - { name: show, label: 메뉴에 보이기, type: boolean, default: true }

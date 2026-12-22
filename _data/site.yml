@@ -5,3 +5,24 @@ address: Room 318, Building 220, Seoul National University, 1 Gwanak-ro, Gwanak-
 email: junwchoi@snu.ac.kr
 header_image: assets/uploads/header.jpg
 description: Physical AI for autonomous driving and robotics. Department of Electrical and Computer Engineering, Seoul National University.
+menu:
+  - page: index
+    label: Home
+    order: 10
+    show: true
+  - page: faculty
+    label: Faculty
+    order: 20
+    show: true
+  - page: members
+    label: Members
+    order: 30
+    show: true
+  - page: research
+    label: Research
+    order: 40
+    show: true
+  - page: publications
+    label: Publications
+    order: 50
+    show: true

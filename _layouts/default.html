@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% comment %} the menu: the five fixed pages (names and order in _data/site.yml) and every page in _tabs, sorted by their order number {% endcomment %}{% assign here = page.url | split: "/" | last | default: "index.html" %}{% capture menu %}{% for m in site.data.site.menu %}{% if m.show != false %}{{ m.order | default: 60 | plus: 1000 }}|{{ m.page }}.html|{{ m.label | default: m.page }}~~{% endif %}{% endfor %}{% for t in site.tabs %}{% if t.show_in_menu != false %}{{ t.order | default: 60 | plus: 1000 }}|{{ t.url | split: "/" | last }}|{{ t.title }}~~{% endif %}{% endfor %}{% endcapture %}{% assign rows = menu | strip | split: "~~" | sort %}<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -11,12 +11,12 @@
 <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css?v={{ site.time | date: '%s' }}">
 </head>
-<body{% if page.hero %} class="over"{% endif %}>
+<body class="{% if page.hero %}over{% endif %}{% if rows.size > 5 %} many{% endif %}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="index.html">{% if lab.logo and lab.logo != "" %}<img src="{{ lab.logo }}" alt="">{% else %}<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27a13 13 0 0 1 26 0M8 27a8 8 0 0 1 16 0" /><circle cx="16" cy="26" r="3"/></svg>{% endif %}{{ lab.brand | default: lab_name }}</a>
   <nav aria-label="Main">
-    {% assign links = "Home,Faculty,Members,Research,Publications" | split: "," %}{% for l in links %}{% assign f = l | downcase | append: ".html" %}{% if l == "Home" %}{% assign f = "index.html" %}{% endif %}<a href="{{ f }}"{% if page.nav == l %} aria-current="page"{% endif %}>{{ l }}</a>
+    {% for m in rows %}{% assign c = m | split: "|" %}<a href="{{ c[1] }}"{% if c[1] == here %} aria-current="page"{% endif %}>{{ c[2] }}</a>
     {% endfor %}
   </nav>
 </header>
