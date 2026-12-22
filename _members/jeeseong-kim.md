@@ -1,7 +1,8 @@
 ---
-title: "Jeeseong Kim"
+title: Jeeseong Kim
 group: parttime
-role: "STRAD VISION"
+photo: assets/uploads/jeeseong-kim.jpg
+role: STRAD VISION
 email: jeeseongkim@adr.snu.ac.kr
 order: 350
 ---
