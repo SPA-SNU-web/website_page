@@ -1,0 +1,22 @@
+---
+layout: default
+title: Members
+nav: Members
+---
+<section class="head"><div class="wrap"><h1>Members</h1><p><a href="faculty.html">Prof. Jun Won Choi</a> leads the lab.</p></div></section>
+<div class="wrap people">
+  {% assign all = site.members | sort: "order" %}
+  <h2>Ph.D. and joint M.S.–Ph.D. students</h2>
+  <ul>{% assign g = all | where: "group", "phd" %}{% for m in g %}{% include person.html m=m %}{% endfor %}</ul>
+  {% assign g = all | where: "group", "ms" %}{% if g.size > 0 %}<h2>M.S. students</h2>
+  <ul>{% for m in g %}{% include person.html m=m %}{% endfor %}</ul>{% endif %}
+  {% assign g = all | where: "group", "parttime" %}{% if g.size > 0 %}<h2>Part-time students</h2>
+  <ul>{% for m in g %}{% include person.html m=m %}{% endfor %}</ul>{% endif %}
+</div>
+<section class="wrap alumni">
+  <h2>Alumni</h2>
+  <h3>Ph.D.</h3>
+  <ul>{% for a in site.data.alumni.phd %}{% include alum.html a=a %}{% endfor %}</ul>
+  <h3>M.S.</h3>
+  <ul>{% for a in site.data.alumni.ms %}{% include alum.html a=a %}{% endfor %}</ul>
+</section>

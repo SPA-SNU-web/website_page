@@ -1,0 +1,14 @@
+---
+layout: default
+title: Research
+nav: Research
+---
+<section class="head"><div class="wrap"><h1>Research</h1></div></section>
+<div class="wrap fields">
+  {% for a in site.data.research.areas %}<section id="{{ a.id }}">
+    <img src="{{ a.image }}" alt="" width="1200" height="900">
+    <h2>{{ a.title }}</h2>
+    <ul>{% for t in a.topics %}<li>{{ t }}</li>{% endfor %}</ul>
+  </section>
+  {% endfor %}
+</div>

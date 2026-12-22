@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+{% if site.draft %}<meta name="robots" content="noindex">{% endif %}
+<meta name="theme-color" content="#0e0f6b">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body{% if page.hero %} class="over"{% endif %}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27a13 13 0 0 1 26 0M8 27a8 8 0 0 1 16 0" /><circle cx="16" cy="26" r="3"/></svg>SNU Physical AI Lab</a>
+  <nav aria-label="Main">
+    {% assign links = "Home,Faculty,Members,Research,Publications" | split: "," %}{% for l in links %}{% assign f = l | downcase | append: ".html" %}{% if l == "Home" %}{% assign f = "index.html" %}{% endif %}<a href="{{ f }}"{% if page.nav == l %} aria-current="page"{% endif %}>{{ l }}</a>
+    {% endfor %}
+  </nav>
+</header>
+<main id="main">
+{{ content }}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="big">{{ site.title }}</p>
+    <div><p>Seoul National University</p><p>{{ site.data.site.address }}</p><p><a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a></p></div>
+  </div>
+</footer>
+<script src="assets/main.js"></script>
+</body>
+</html>

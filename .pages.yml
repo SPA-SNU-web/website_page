@@ -1,0 +1,74 @@
+# Pages CMS (https://pagescms.org) 편집 화면 설정
+media:
+  input: assets/uploads
+  output: assets/uploads
+
+content:
+  - name: publications
+    label: 논문 (Publications)
+    type: collection
+    path: _publications
+    filename: "{fields.year}-{primary}.md"
+    view:
+      primary: title
+      fields: [title, venue, year]
+      sort: [year, title]
+      search: [title, authors, venue]
+      default: { sort: year, order: desc }
+    fields:
+      - { name: title, label: 제목, type: string, required: true }
+      - { name: authors, label: "저자 (공동 1저자 뒤에 *, 교신저자 뒤에 †)", type: string, required: true }
+      - { name: venue, label: "학회·저널 약칭 (예: CVPR, RA-L, arXiv)", type: string, required: true }
+      - { name: year, label: 연도, type: number, required: true }
+      - { name: month, label: "월 (1–12, 같은 해 안에서 정렬용)", type: number }
+      - name: type
+        label: 종류
+        type: select
+        required: true
+        options: { values: [conference, journal, preprint] }
+      - { name: details, label: "정식 이름, 권·호·쪽, 날짜", type: string }
+      - { name: award, label: "수상·발표 구분 (예: Oral, Highlight)", type: string }
+      - { name: pdf, label: "Paper 버튼 링크", type: string }
+      - { name: project, label: "Project 버튼 링크", type: string }
+      - { name: project_on, label: "Project 버튼 켜기", type: boolean, default: true }
+      - { name: code, label: "Code 버튼 링크", type: string }
+
+  - name: members
+    label: 멤버 (Members)
+    type: collection
+    path: _members
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, group, role]
+      sort: [order, title]
+      search: [title]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: 영문 이름, type: string, required: true }
+      - name: group
+        label: 구분
+        type: select
+        required: true
+        options: { values: [phd, ms, parttime] }
+      - { name: position, label: "직책 (있을 때만, 예: Lab Representative)", type: string }
+      - { name: role, label: "직함 또는 소속 (예: Ph.D. candidate)", type: string }
+      - { name: email, label: 이메일, type: string }
+      - { name: photo, label: 사진 (정사각형 권장), type: image }
+      - { name: order, label: 표시 순서 (작을수록 위), type: number }
+
+  - name: site
+    label: 첫 화면 문구와 연락처
+    type: file
+    path: _data/site.yml
+    fields:
+      - { name: headline, label: 첫 화면 제목 첫 줄, type: string }
+      - { name: headline_2, label: 첫 화면 제목 둘째 줄, type: string }
+      - { name: tagline, label: 첫 화면 한 줄 소개, type: text }
+      - { name: intro, label: 연구실 소개, type: text }
+      - { name: invite, label: "인턴·문의 안내", type: text }
+      - { name: photo, label: "단체 사진 (가로 18:11 비율 권장)", type: image }
+      - { name: photo_caption, label: 사진 설명, type: string }
+      - { name: email, label: 이메일, type: string }
+      - { name: address, label: 주소, type: text }
+      - { name: publications_open_from, label: "논문 목록에서 펼쳐 둘 첫 연도 (그 전은 접힘)", type: number }

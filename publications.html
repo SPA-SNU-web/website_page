@@ -1,0 +1,27 @@
+---
+layout: default
+title: Publications
+nav: Publications
+---
+{% assign years = site.publications | group_by: "year" | sort: "name" | reverse %}
+{% assign from = site.data.site.publications_open_from | default: 2023 | plus: 0 %}
+<section class="head"><div class="wrap"><h1>Publications</h1></div></section>
+<div class="filter"><div class="wrap">
+  <input type="search" id="q" placeholder="Search title, author or venue" aria-label="Search publications" autocomplete="off">
+  <div class="seg" role="group" aria-label="Type">
+    <button type="button" data-type="" aria-pressed="true">All</button>
+    <button type="button" data-type="conference" aria-pressed="false">Conference</button>
+    <button type="button" data-type="journal" aria-pressed="false">Journal</button>
+    <button type="button" data-type="preprint" aria-pressed="false">Preprint</button>
+  </div>
+  <p id="count" aria-live="polite">{{ site.publications.size }} papers</p>
+</div></div>
+<div class="wrap pubs" id="pubs">
+  <p class="star"><span><sup>*</sup> Equal contribution</span> <span><sup>†</sup> Corresponding author</span></p>
+  {% assign n = 0 %}{% assign last = "" %}{% for y in years %}{% assign yn = y.name | plus: 0 %}{% if yn >= from %}{% include year.html y=y %}{% else %}{% assign n = n | plus: y.items.size %}{% assign last = y.name %}{% endif %}{% endfor %}
+  {% if n > 0 %}<details id="older">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg><span>{{ from | minus: 1 }} and earlier</span><i id="oldcount">{{ n }} papers</i></summary>
+    {% for y in years %}{% assign yn = y.name | plus: 0 %}{% if yn < from %}{% include year.html y=y %}{% endif %}{% endfor %}
+  </details>{% endif %}
+  <p class="none" id="none" hidden>No papers match. Try a shorter word, or choose All.</p>
+</div>

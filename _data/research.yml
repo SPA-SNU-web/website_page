@@ -1,0 +1,31 @@
+areas:
+  - id: perception
+    title: Perception
+    image: assets/img/home-perception.jpg
+    topics:
+      - Sensor fusion
+      - Multi-task 3D perception
+      - Robust perception
+      - Planning-aware scene representation
+      - Scalable and generalizable perception
+      - Traversability prediction
+  - id: planning
+    title: Planning
+    image: assets/img/home-planning.jpg
+    topics:
+      - End-to-end driving
+      - Safety-aware planning
+      - Vision-language-action models
+      - Closed-loop simulation and evaluation
+      - Post-reinforcement learning
+      - Off-road autonomous driving
+  - id: data
+    title: Data engineering
+    image: assets/img/home-data.jpg
+    topics:
+      - Auto-annotation models
+      - Scenario mining
+      - Safety-critical scenario generation
+      - World models and neural rendering
+      - Data curation
+      - Scene editing

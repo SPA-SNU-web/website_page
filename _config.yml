@@ -1,0 +1,13 @@
+title: SNU Physical AI Laboratory
+description: Physical AI for autonomous driving and robotics. Department of Electrical and Computer Engineering, Seoul National University.
+
+# 초안 기간에는 true (검색엔진에 노출되지 않음). 정식 공개할 때 false 로 바꾸세요.
+draft: true
+
+collections:
+  publications:
+    output: false
+  members:
+    output: false
+
+exclude: [README.md, vendor, Gemfile, Gemfile.lock]

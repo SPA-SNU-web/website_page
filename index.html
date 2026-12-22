@@ -1,0 +1,30 @@
+---
+layout: default
+nav: Home
+hero: true
+---
+{% assign d = site.data.site %}
+<section class="hero" id="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1><span>{{ d.headline }}</span> <span>{{ d.headline_2 }}</span></h1>
+    <p>{{ d.tagline }}</p>
+  </div>
+  <button type="button" class="pause" id="pause" aria-label="Pause the animation" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M6 4v12M14 4v12"/><path class="i-play" d="M6 3.5v13l10-6.5z"/></svg></button>
+</section>
+
+{% capture mail %}<a href="mailto:{{ d.email }}">{{ d.email }}</a>{% endcapture %}
+<div class="ground">
+<section class="wrap about">
+  <p>{{ d.intro }}</p>
+  <p>{{ d.invite | replace: d.email, mail }}</p>
+</section>
+
+{% if d.photo and d.photo != "" %}<figure class="wrap photo"><img src="{{ d.photo }}" alt="{{ d.photo_caption | default: "Members of the lab" | escape }}" width="1800" height="1100">{% if d.photo_caption != "" %}<figcaption>{{ d.photo_caption }}</figcaption>{% endif %}</figure>{% elsif site.draft %}<div class="wrap photo"><div class="slot">Lab photo goes here</div></div>{% endif %}
+</div>
+
+<section class="topics" aria-label="Research areas">
+  {% for a in site.data.research.areas %}<a href="research.html#{{ a.id }}"><img src="{{ a.image }}" alt="" width="1200" height="900" loading="lazy"><h2>{{ a.title }}</h2></a>
+  {% endfor %}
+</section>
+<script src="assets/scene.js"></script>

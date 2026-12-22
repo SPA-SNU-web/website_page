@@ -1,0 +1,28 @@
+---
+layout: default
+title: Faculty
+nav: Faculty
+---
+{% assign f = site.data.faculty %}
+<section class="head"><div class="wrap"><h1>Faculty</h1></div></section>
+<section class="wrap prof">
+  <aside>
+    {% if f.photo != "" %}<img src="{{ f.photo }}" alt="Portrait of {{ f.name }}" width="640" height="800">{% else %}<div class="portrait" aria-hidden="true">{% assign w = f.name | split: " " %}{% for x in w %}{{ x | slice: 0 }}{% endfor %}</div>{% endif %}
+    <dl>
+      <dt>Email</dt><dd><a href="mailto:{{ f.email }}">{{ f.email }}</a></dd>
+      <dt>Phone</dt><dd>{{ f.phone }}</dd>
+      <dt>Office</dt><dd>{{ f.office }}</dd>
+    </dl>
+    <a class="btn" href="{{ f.scholar }}">Google Scholar</a>
+  </aside>
+  <div>
+    <h2>Dr. {{ f.name }}</h2>
+    <p class="pos">{{ f.position }}</p>
+    <ul class="aff">{% for a in f.affiliations %}<li>{{ a }}</li>{% endfor %}</ul>
+    <h3>Biography</h3>
+    <div class="bio">{% for b in f.bio %}<p>{{ b }}</p>{% endfor %}</div>
+    <h3>Education</h3>{% include when.html l=f.education %}
+    <h3>Experience</h3>{% include when.html l=f.experience %}
+    <h3>Activity</h3>{% include when.html l=f.activity %}
+  </div>
+</section>

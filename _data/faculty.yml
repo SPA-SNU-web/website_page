@@ -1,0 +1,42 @@
+name: Jun Won Choi
+position: Professor, Seoul National University
+photo: ""
+affiliations:
+  - Department of Electrical and Computer Engineering
+  - Interdisciplinary Program in Artificial Intelligence
+  - SNU College, College of Liberal Studies
+email: junwchoi@snu.ac.kr
+phone: 02-880-9527
+office: 서울시 관악구 서울대학교 220동 318호
+scholar: https://scholar.google.com/citations?user=IHH2PyYAAAAJ&hl=en
+bio:
+  - "Jun Won Choi received his B.S. and M.S. degrees in Electrical and Computer Engineering from Seoul National University, Seoul, Korea, and his Ph.D. degree in Electrical and Computer Engineering from the University of Illinois Urbana-Champaign, USA. From 2010 to 2013, he was a Senior Engineer at Qualcomm in San Diego, USA. In 2013, he joined the Department of Electrical Engineering at Hanyang University, where he served as a faculty member until 2024. He subsequently joined Seoul National University in 2024, where he is currently a tenured Professor in the Department of Electrical and Computer Engineering and leads the Physical AI Lab."
+  - "His research interests span artificial intelligence, autonomous driving, robotics, 3D computer vision and perception, and intelligent mobility. He has authored or co-authored more than 70 papers in leading international journals and conferences in these fields. Prof. Choi has received several honors, including the Qualcomm Distinguished Faculty Award and a Commendation from the Minister of Trade, Industry and Energy of Korea."
+  - "He served as the Workshop Chair for the 2024 IEEE Intelligent Vehicles Symposium and currently serves as an Associate Editor of IEEE Transactions on Intelligent Transportation Systems, IEEE Transactions on Vehicular Technology, and the International Journal of Automotive Technology. He also serves on several national committees and professional advisory boards related to artificial intelligence, autonomous driving, and intelligent vehicles."
+experience:
+  - { when: "2024–present", what: "Associate Professor, Seoul National University" }
+  - { when: "2022–2023", what: "Visiting Scientist, Qualcomm, San Diego" }
+  - { when: "2013–2024", what: "Assistant, Associate and Full Professor, Hanyang University" }
+  - { when: "2010–2013", what: "Senior Engineer, Qualcomm, San Diego" }
+education:
+  - { when: "Ph.D.", what: "Electrical and Computer Engineering, University of Illinois at Urbana-Champaign (Advisor: Andrew C. Singer)" }
+  - { when: "M.S.", what: "Electrical and Computer Engineering, Seoul National University (Advisor: Nam Ik Cho)" }
+  - { when: "B.S.", what: "School of Electrical Engineering, Seoul National University" }
+activity:
+  - { when: "2019–present", what: "Associate Editor, IEEE Transactions on Vehicular Technology" }
+  - { when: "2019–present", what: "Associate Editor, IEEE Transactions on Intelligent Transportation Systems" }
+  - { when: "2020–present", what: "Associate Editor, International Journal of Automotive Technology" }
+  - { when: "2026", what: "Area Chair, NeurIPS Evaluations and Datasets Track" }
+  - { when: "2026, 2007", what: "Senior Program Committee, AAAI" }
+  - { when: "2024", what: "Workshop Chair, IEEE Intelligent Vehicles Symposium (IV)" }
+  - { when: "2020, 2021, 2025", what: "Distinguished Qualcomm Faculty Award" }
+  - { when: "2026.1–현재", what: "서울대학교 미래모빌리티기술센터(FMTC) 부센터장" }
+  - { when: "2026.4–현재", what: "서울대학교 AI 연구원 AICEO과정 부주임" }
+  - { when: "", what: "산업통상부 AI 미래차 M.AX 얼라이언스 공동위원장 (장관표창 수여)" }
+  - { when: "2025.12–2027.12", what: "자율주행자동차사고조사위원회" }
+  - { when: "2025.10–2027.9", what: "제3기 서울시 자율주행자동차 시범운행지구 운영위원회 위원" }
+  - { when: "2026.3–2028.3", what: "고영향AI 전문위원" }
+  - { when: "2024.1–현재", what: "한국자동차공학회 이사, 자율주행전장부문 부회장" }
+  - { when: "2025.1–현재", what: "한국인공지능학회 전략이사" }
+  - { when: "2025", what: "현대자동차 End-to-End 자율주행 기술 자문" }
+  - { when: "2018", what: "현대자동차 자율주행 기술 자문" }

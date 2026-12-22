@@ -1,0 +1,10 @@
+{% assign p = include.p %}<li class="paper" data-type="{{ p.type }}">
+  <p class="venue"><span>{{ p.venue }}</span>{% if p.award %} <b>{{ p.award }}</b>{% endif %}</p>
+  <div>
+    <h3>{{ p.title }}</h3>
+    <p class="by">{{ p.authors | replace: "*", "<sup>*</sup>" | replace: "†", "<sup>†</sup>" }}</p>
+    <p class="det">{{ p.details }}</p>
+  </div>
+  {% assign proj = p.project | default: "" %}{% if p.project_on == false %}{% assign proj = "" %}{% endif %}{% assign pdf = p.pdf | default: "" %}{% assign code = p.code | default: "" %}
+  {% if pdf != "" or code != "" or proj != "" %}<p class="act">{% if pdf != "" %}<a href="{{ pdf }}" target="_blank" rel="noopener">Paper</a>{% endif %}{% if proj != "" %}<a class="pj" href="{{ proj }}" target="_blank" rel="noopener">Project</a>{% endif %}{% if code != "" %}<a href="{{ code }}" target="_blank" rel="noopener">Code</a>{% endif %}</p>{% endif %}
+</li>
