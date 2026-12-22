@@ -1,0 +1,81 @@
+postdoc: []
+phd:
+- name: Seokhwan Lee
+  id: seokhwan-lee
+- name: Junho Lee
+  id: junho-lee
+- name: Yunsik Shin
+  id: yunsik-shin
+- name: Inyoung Yoon
+  id: inyoung-yoon
+- name: Junyong Yun
+  id: junyong-yun
+- name: Konyul Park
+  id: konyul-park
+- name: Geonho Bang
+  id: geonho-bang
+- name: Jungho Kim
+  id: jungho-kim
+- name: Soowon Seo
+  id: soowon-seo
+- name: Kyungchae Lee
+  id: kyungchae-lee
+- name: Hongjae Shin
+  id: hongjae-shin
+- name: Jaehyun Park
+  id: jaehyun-park
+- name: Daehun Kim
+  id: daehun-kim
+- name: Dongyoung Lee
+  id: dongyoung-lee
+- name: Haesung Oh
+  id: haesung-oh
+- name: Eunho Lee
+  id: eunho-lee
+- name: Junseo Park
+  id: junseo-park
+- name: Geunju Baek
+  id: geunju-baek
+- name: Chanhee Chung
+  id: chanhee-chung
+- name: Heecheol Yoo
+  id: heecheol-yoo
+- name: Hyungchan Cho
+  id: hyungchan-cho
+- name: DongHyuk Kwak
+  id: donghyuk-kwak
+- name: Jiyong Oh
+  id: jiyong-oh
+- name: Seunghoon Yu
+  id: seunghoon-yu
+- name: Wonjun Jeong
+  id: wonjun-jeong
+- name: Seunghyeop Nam
+  id: seunghyeop-nam
+- name: Myeongjun Kim
+  id: myeongjun-kim
+- name: Minhyuck Kim
+  id: minhyuck-kim
+- name: Hyunju Kim
+  id: hyunju-kim
+- name: Dongwook Kim
+  id: dongwook-kim
+- name: Joonwon Choi
+  id: joonwon-choi
+ms:
+- name: Jeeon Bae
+  id: jeeon-bae
+intern: []
+parttime:
+- name: Kyungho Kang
+  id: kyungho-kang
+- name: Gyuhee Park
+  id: gyuhee-park
+- name: Jongbum Park
+  id: jongbum-park
+- name: Jeeseong Kim
+  id: jeeseong-kim
+- name: Changsik Lee
+  id: changsik-lee
+- name: Jiwon Lee
+  id: jiwon-lee

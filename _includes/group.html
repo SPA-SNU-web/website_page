@@ -1,2 +1,2 @@
-{% assign g = site.members | where: "group", include.id | sort: "order", "last" %}{% if g.size > 0 %}<h2>{{ include.title }}</h2>
-  <ul>{% for m in g %}{% include person.html m=m %}{% endfor %}</ul>{% endif %}
+{% assign g = site.members | where: "group", include.id | sort: "title" %}{% if g.size > 0 %}{% assign done = "|" %}<h2>{{ include.title }}</h2>
+  <ul>{% for o in site.data.member_order[include.id] %}{% for m in g %}{% assign k = "|" | append: m.slug | append: "|" %}{% if m.slug == o.id %}{% unless done contains k %}{% include person.html m=m %}{% assign done = done | append: m.slug | append: "|" %}{% endunless %}{% endif %}{% endfor %}{% endfor %}{% for m in g %}{% assign k = "|" | append: m.slug | append: "|" %}{% unless done contains k %}{% include person.html m=m %}{% endunless %}{% endfor %}</ul>{% endif %}

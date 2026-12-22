@@ -265,9 +265,28 @@ content:
         view:
           primary: title
           fields: [title, group, role]
-          sort: [order, title]
+          sort: [title, group]
           search: [title, role]
-          default: { sort: order, order: asc }
+          default: { sort: title, order: asc }
+        actions:
+          - name: graduate
+            label: 졸업생으로 옮기기
+            icon: Mortarboard01
+            workflow: graduate.yml
+            scope: entry
+            cancelable: false
+            confirm:
+              title: 졸업생으로 옮기기
+              message: "멤버 목록에서 빠지고 졸업생 명단에 들어갑니다. 1~2분 뒤 홈페이지에 반영됩니다."
+              button: 옮기기
+            fields:
+              - name: group
+                label: 졸업생 구분
+                type: select
+                required: true
+                options: [ { value: Ph.D., label: "Ph.D. (박사)" }, { value: M.S., label: "M.S. (석사)" } ]
+              - { name: year, label: "졸업 시기 (예: Fall 2026)", type: text }
+              - { name: now, label: "현재 소속 (예: Samsung Electronics, 비워도 됩니다)", type: text }
         fields:
           - { name: title, label: 영문 이름, type: string, required: true }
           - name: group
@@ -286,7 +305,52 @@ content:
           - { name: position, label: "직책 (있을 때만, 예: Lab Representative)", type: string }
           - { name: role, label: "과정 또는 소속 (예: Ph.D. candidate)", type: string }
           - { name: email, label: 이메일, type: string }
-          - { name: order, label: "표시 순서 (작을수록 앞, 비우면 맨 뒤)", type: number }
+      - name: member-order
+        label: 멤버 순서 (드래그)
+        type: file
+        path: _data/member_order.yml
+        operations: { create: false, delete: false }
+        fields:
+          - name: phd
+            label: "박사·석박통합 (왼쪽 점을 끌어 순서를 바꾸세요)"
+            type: object
+            description: "사람 추가와 삭제는 '멤버'에서 합니다. 여기에는 자동으로 맞춰집니다."
+            list: { collapsible: { collapsed: true, summary: "{name}" } }
+            fields:
+              - { name: name, label: 이름, type: string, readonly: true }
+              - { name: id, type: string, hidden: true }
+          - name: ms
+            label: 석사
+            type: object
+            description: "사람 추가와 삭제는 '멤버'에서 합니다. 여기에는 자동으로 맞춰집니다."
+            list: { collapsible: { collapsed: true, summary: "{name}" } }
+            fields:
+              - { name: name, label: 이름, type: string, readonly: true }
+              - { name: id, type: string, hidden: true }
+          - name: parttime
+            label: 파트타임
+            type: object
+            description: "사람 추가와 삭제는 '멤버'에서 합니다. 여기에는 자동으로 맞춰집니다."
+            list: { collapsible: { collapsed: true, summary: "{name}" } }
+            fields:
+              - { name: name, label: 이름, type: string, readonly: true }
+              - { name: id, type: string, hidden: true }
+          - name: postdoc
+            label: 박사후연구원
+            type: object
+            description: "사람 추가와 삭제는 '멤버'에서 합니다. 여기에는 자동으로 맞춰집니다."
+            list: { collapsible: { collapsed: true, summary: "{name}" } }
+            fields:
+              - { name: name, label: 이름, type: string, readonly: true }
+              - { name: id, type: string, hidden: true }
+          - name: intern
+            label: 학부 인턴
+            type: object
+            description: "사람 추가와 삭제는 '멤버'에서 합니다. 여기에는 자동으로 맞춰집니다."
+            list: { collapsible: { collapsed: true, summary: "{name}" } }
+            fields:
+              - { name: name, label: 이름, type: string, readonly: true }
+              - { name: id, type: string, hidden: true }
       - name: alumni
         label: 졸업생
         type: file

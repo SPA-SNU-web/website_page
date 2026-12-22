@@ -1,0 +1,17 @@
+# 멤버를 추가하거나 지우거나 이름·구분을 바꾸면 "멤버 순서" 목록을 맞춥니다.
+name: Tidy member order
+on:
+  push:
+    branches: [main]
+    paths: ["_members/**", "_data/member_order.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: member-order
+jobs:
+  tidy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash .github/scripts/save.sh sync

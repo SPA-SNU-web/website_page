@@ -1,0 +1,29 @@
+# Pages CMS의 "졸업생으로 옮기기" 버튼이 실행합니다.
+name: Move member to alumni
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS context as JSON
+        required: true
+        type: string
+permissions:
+  contents: write
+  pages: write
+jobs:
+  move:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Move the member
+        id: save
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+        run: bash .github/scripts/save.sh graduate
+      # 자동으로 저장된 커밋은 홈페이지를 다시 만들지 않으므로 직접 요청합니다.
+      - name: Rebuild the site
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
