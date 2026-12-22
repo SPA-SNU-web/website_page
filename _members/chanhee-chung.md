@@ -1,7 +1,8 @@
 ---
-title: "Chanhee Chung"
+title: Chanhee Chung
 group: phd
-role: "Ph.D. candidate"
+photo: assets/uploads/chanhee-chung.png
+role: Ph.D. candidate
 email: chchung@adr.snu.ac.kr
 order: 190
 ---
