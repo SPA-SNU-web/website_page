@@ -1,7 +1,8 @@
 ---
-title: "Geunju Baek"
+title: Geunju Baek
 group: phd
-role: "Ph.D. candidate"
+photo: assets/uploads/geunju-baek.jpg
+role: Ph.D. candidate
 email: gjbaek@adr.snu.ac.kr
 order: 180
 ---
