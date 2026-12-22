@@ -1,7 +1,8 @@
 ---
-title: "Soowon Seo"
+title: Soowon Seo
 group: phd
-role: "Ph.D. candidate"
+photo: assets/uploads/soowon-seo.jpg
+role: Ph.D. candidate
 email: swseo@adr.snu.ac.kr
 order: 90
 ---
