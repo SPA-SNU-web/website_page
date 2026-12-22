@@ -7,12 +7,12 @@ phd:
     id: inyoung-yoon
   - name: Konyul Park
     id: konyul-park
-  - name: Junyong Yun
-    id: junyong-yun
-  - name: Geonho Bang
-    id: geonho-bang
   - name: Jungho Kim
     id: jungho-kim
+  - name: Geonho Bang
+    id: geonho-bang
+  - name: Junyong Yun
+    id: junyong-yun
   - name: Soowon Seo
     id: soowon-seo
   - name: Kyungchae Lee
