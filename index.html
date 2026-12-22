@@ -25,4 +25,4 @@ hero: true
   {% endfor %}
 </section>{% endif %}
 {% include sections.html list=d.sections place="bottom" %}
-<script src="assets/scene.js"></script>
+<script src="assets/scene.js?v={{ site.time | date: '%s' }}"></script>

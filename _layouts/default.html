@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0e0f6b">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v={{ site.time | date: '%s' }}">
 </head>
 <body{% if page.hero %} class="over"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +29,6 @@
     <div>{% if lab.university and lab.university != "" %}<p>{{ lab.university }}</p>{% endif %}{% if lab.address and lab.address != "" %}<p>{{ lab.address }}</p>{% endif %}{% if lab.email and lab.email != "" %}<p><a href="mailto:{{ lab.email }}">{{ lab.email }}</a></p>{% endif %}</div>
   </div>
 </footer>
-<script src="assets/main.js"></script>
+<script src="assets/main.js?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
