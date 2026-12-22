@@ -19,12 +19,12 @@ phd:
     id: kyungchae-lee
   - name: Hongjae Shin
     id: hongjae-shin
-  - name: Jaehyun Park
-    id: jaehyun-park
-  - name: Daehun Kim
-    id: daehun-kim
   - name: Dongyoung Lee
     id: dongyoung-lee
+  - name: Daehun Kim
+    id: daehun-kim
+  - name: Jaehyun Park
+    id: jaehyun-park
   - name: Haesung Oh
     id: haesung-oh
   - name: Eunho Lee
