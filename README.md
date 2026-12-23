@@ -4,8 +4,8 @@ Jekyll로 만든 정적 사이트입니다. GitHub Pages가 Jekyll을 자동으�
 
 ## 주소와 반영 방식
 
-- 저장소: `https://github.com/daehunkim1029/spa`
-- 미리 보는 주소: `https://daehunkim1029.github.io/spa/`
+- 저장소: `https://github.com/SPA-SNU-web/website_page`
+- 미리 보는 주소: `https://spa-snu-web.github.io/website_page/`
 - `main` 브랜치의 파일이 바뀌면 GitHub Pages가 다시 빌드하고, 보통 1~2분 뒤 홈페이지에 반영됩니다.
 - 홈페이지가 열리지 않으면 **Settings → Pages → Build and deployment**에서 Source가 **Deploy from a branch**, Branch가 **main / (root)** 인지 확인하세요.
 
