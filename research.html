@@ -8,7 +8,7 @@ nav: Research
 {% include sections.html list=d.sections place="top" %}
 <div class="wrap fields">
   {% for a in d.areas %}<section id="{{ a.title | slugify }}">
-    <div class="cover p{{ forloop.index0 | modulo: 5 | plus: 1 }}">{% if a.image and a.image != "" %}<img src="{{ a.image }}" alt="" width="1200" height="800">{% endif %}<h2>{{ a.title }}</h2></div>
+    <div class="cover{% if a.image and a.image != "" %} pic{% endif %}">{% if a.image and a.image != "" %}<img src="{{ a.image }}" alt="" width="1200" height="800">{% endif %}<h2>{{ a.title }}</h2></div>
     <div class="body">{% if a.text and a.text != "" %}<div class="rich">{{ a.text | markdownify }}</div>{% endif %}
     {% if a.topics.size > 0 %}<ul class="subs">{% for t in a.topics %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}</div>
   </section>

@@ -406,7 +406,7 @@ content:
           collapsible: { collapsed: true, summary: "{title}" }
         fields:
           - { name: title, label: 제목, type: string, required: true }
-          - { name: image, label: 그림 (선택), type: image, description: "비워 두면 무늬가 자동으로 깔립니다. 넣으면 무늬 대신 Home과 Research에 함께 나옵니다. 가로로 긴 그림이 좋습니다 (3:2)." }
+          - { name: image, label: 그림 (선택), type: image, description: "비워 두면 기본 남색 칸으로 나옵니다. 넣으면 Home과 Research에 함께 나옵니다. 가로로 긴 그림이 좋습니다 (3:2)." }
           - { name: text, label: 설명 글 (선택), type: rich-text }
           - { name: topics, label: 세부 주제, type: string, list: true }
       - { name: header_image, component: page_header }

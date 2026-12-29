@@ -21,7 +21,7 @@ hero: true
 </div>
 
 {% assign areas = site.data.research.areas %}{% if d.show_research != false and areas.size > 0 %}<section class="topics" aria-label="Research areas"><div class="wrap n{{ areas.size }}">
-  {% for a in areas %}<a class="cover p{{ forloop.index0 | modulo: 5 | plus: 1 }}" href="research.html#{{ a.title | slugify }}">{% if a.image and a.image != "" %}<img src="{{ a.image }}" alt="" width="1200" height="800" loading="lazy">{% endif %}<h2>{{ a.title }}</h2></a>
+  {% for a in areas %}<a class="cover{% if a.image and a.image != "" %} pic{% endif %}" href="research.html#{{ a.title | slugify }}">{% if a.image and a.image != "" %}<img src="{{ a.image }}" alt="" width="1200" height="800" loading="lazy">{% endif %}<h2>{{ a.title }}</h2></a>
   {% endfor %}
 </div></section>{% endif %}
 {% include sections.html list=d.sections place="bottom" %}
