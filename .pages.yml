@@ -497,7 +497,7 @@ content:
     fields:
       - { name: name, label: 연구실 정식 이름, type: string, required: true, description: 맨 아래와 브라우저 탭에 나옵니다. }
       - { name: brand, label: 왼쪽 위 로고 옆 글자, type: string }
-      - { name: logo, label: 로고 그림, type: image, description: "비워 두면 지금의 기본 로고가 나옵니다. 짙은 남색 위에 놓이므로 밝은 로고가 좋습니다." }
+      - { name: logo, label: 로고 그림, type: image, description: "왼쪽 위와 맨 아래에 나옵니다. 짙은 남색 위에 놓이므로 배경이 투명한 흰색 로고(PNG)가 좋습니다. 비워 두면 기본 그림이 왼쪽 위에만 나옵니다." }
       - { name: header_image, label: 안쪽 페이지 공통 머리 그림, type: image }
       - { name: university, label: 학교 이름, type: string }
       - { name: address, label: 주소, type: text }

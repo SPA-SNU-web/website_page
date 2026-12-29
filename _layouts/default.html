@@ -25,7 +25,7 @@
 </main>
 <footer class="foot">
   <div class="wrap">
-    <p class="big">{{ lab_name }}</p>
+    <div><p class="big">{{ lab_name }}</p>{% if lab.logo and lab.logo != "" %}<img class="mark" src="{{ lab.logo }}" alt="" loading="lazy">{% endif %}</div>
     <div>{% if lab.university and lab.university != "" %}<p>{{ lab.university }}</p>{% endif %}{% if lab.address and lab.address != "" %}<p>{{ lab.address }}</p>{% endif %}{% if lab.email and lab.email != "" %}<p><a href="mailto:{{ lab.email }}">{{ lab.email }}</a></p>{% endif %}</div>
   </div>
 </footer>
