@@ -1,7 +1,6 @@
 heading: Research
 areas:
 - title: Perception
-  image: assets/uploads/research-perception.jpg
   topics:
   - Sensor fusion
   - Multi-task 3D perception
@@ -10,7 +9,6 @@ areas:
   - Scalable and generalizable perception
   - Traversability prediction
 - title: Planning
-  image: assets/uploads/research-planning.jpg
   topics:
   - End-to-end driving
   - Safety-aware planning
@@ -19,7 +17,6 @@ areas:
   - Post-reinforcement learning
   - Off-road autonomous driving
 - title: Data engineering
-  image: assets/uploads/research-data.jpg
   topics:
   - Auto-annotation models
   - Scenario mining

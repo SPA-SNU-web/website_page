@@ -206,7 +206,7 @@ content:
       - { name: intro, label: 연구실 소개 글, type: rich-text, description: "첫 문단은 크게, 다음 문단부터는 조금 작게 나옵니다." }
       - { name: photo, label: 단체 사진, type: image, description: "가로로 긴 사진이 좋습니다. 18:11 비율로 잘려서 보입니다." }
       - { name: photo_caption, label: 단체 사진 설명, type: string }
-      - { name: show_research, label: 연구 분야 그림 세 칸 보이기, type: boolean, default: true, description: "그림과 제목은 'Research'에서 고칩니다." }
+      - { name: show_research, label: 연구 분야 보이기, type: boolean, default: true, description: "분야 이름과 그림은 'Research'에서 고칩니다." }
       - { name: sections, component: sections }
 
   - name: faculty
@@ -401,12 +401,12 @@ content:
       - name: areas
         label: 연구 분야
         type: object
-        description: "그림과 제목은 Home에도 함께 나옵니다."
+        description: "분야 이름은 Home에도 함께 나옵니다."
         list:
           collapsible: { collapsed: true, summary: "{title}" }
         fields:
           - { name: title, label: 제목, type: string, required: true }
-          - { name: image, label: 그림, type: image, description: "가로로 긴 그림이 좋습니다 (3:2)." }
+          - { name: image, label: 그림 (선택), type: image, description: "비워 두면 글자만 나옵니다. 넣으면 Home과 Research에 함께 나옵니다. 가로로 긴 그림이 좋습니다 (3:2)." }
           - { name: text, label: 설명 글 (선택), type: rich-text }
           - { name: topics, label: 세부 주제, type: string, list: true }
       - { name: header_image, component: page_header }

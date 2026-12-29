@@ -6,12 +6,11 @@ nav: Research
 {% assign d = site.data.research %}
 {% include head.html d=d %}
 {% include sections.html list=d.sections place="top" %}
-<div class="wrap fields n{{ d.areas.size }}">
+<div class="wrap fields">
   {% for a in d.areas %}<section id="{{ a.title | slugify }}">
-    {% if a.image and a.image != "" %}<img src="{{ a.image }}" alt="" width="1200" height="900">{% endif %}
-    <h2>{{ a.title }}</h2>
-    {% if a.text and a.text != "" %}<div class="rich">{{ a.text | markdownify }}</div>{% endif %}
-    {% if a.topics.size > 0 %}<ul>{% for t in a.topics %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+    <div class="name"><h2>{{ a.title }}</h2>{% if a.image and a.image != "" %}<img src="{{ a.image }}" alt="" width="1200" height="800">{% endif %}</div>
+    <div>{% if a.text and a.text != "" %}<div class="rich">{{ a.text | markdownify }}</div>{% endif %}
+    {% if a.topics.size > 0 %}<ul class="subs">{% for t in a.topics %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}</div>
   </section>
   {% endfor %}
 </div>

@@ -21,7 +21,7 @@ Jekyll로 만든 정적 사이트입니다. GitHub Pages가 Jekyll을 자동으�
 | Members → 멤버 순서 | 마우스로 끌어 순서 바꾸기 | `_data/member_order.yml` |
 | Members → 졸업생 | 졸업생 명단 | `_data/alumni.yml` |
 | Members → 페이지 제목과 추가 내용 | 제목과 묶음 이름 | `_data/members.yml` |
-| Research | 연구 분야, 그림, 세부 주제 | `_data/research.yml` |
+| Research | 연구 분야, 세부 주제, 설명 글, 그림(선택) | `_data/research.yml` |
 | Publications → 논문 | 한 편씩 추가·삭제, 링크, 대표 그림 | `_publications/` |
 | Publications → 페이지 제목과 추가 내용 | 제목, 펼쳐 둘 첫 연도 | `_data/publications.yml` |
 | 새 메뉴·페이지 | News, Projects 같은 새 메뉴와 페이지를 만들고 지우기 | `_tabs/` |
