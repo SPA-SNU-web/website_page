@@ -1,10 +1,15 @@
 name: SNU Physical AI Laboratory
 brand: SNU Physical AI Lab
-university: Seoul National University
-address: Room 318, Building 220, Seoul National University, 1 Gwanak-ro, Gwanak-gu, Seoul, Korea
-email: junwchoi@snu.ac.kr
+logo: assets/uploads/kakaotalk-20261229-114107612-02.png
 header_image: assets/uploads/header.jpg
-description: Physical AI for autonomous driving and robotics. Department of Electrical and Computer Engineering, Seoul National University.
+university: Seoul National University
+address: >-
+  Room 318, Building 220, Seoul National University, 1 Gwanak-ro, Gwanak-gu,
+  Seoul, Korea
+email: junwchoi@snu.ac.kr
+description: >-
+  Physical AI for autonomous driving and robotics. Department of Electrical and
+  Computer Engineering, Seoul National University.
 menu:
   - page: index
     label: Home
