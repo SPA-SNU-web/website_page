@@ -1,5 +1,5 @@
 ---
-title: SongEun Lee
+title: Songeun Lee
 group: phd
 photo: assets/uploads/lee-songeun.jpg
 role: M.S. candidate
