@@ -5,7 +5,7 @@ Jekyll로 만든 정적 사이트입니다. GitHub Pages가 Jekyll을 자동으�
 ## 주소와 반영 방식
 
 - 저장소: `https://github.com/SPA-SNU-web/website_page`
-- 미리 보는 주소: `https://spa-snu-web.github.io/website_page/`
+- 홈페이지 주소: `https://spa.snu.ac.kr/`
 - `main` 브랜치의 파일이 바뀌면 GitHub Pages가 다시 빌드하고, 보통 1~2분 뒤 홈페이지에 반영됩니다.
 - 홈페이지가 열리지 않으면 **Settings → Pages → Build and deployment**에서 Source가 **Deploy from a branch**, Branch가 **main / (root)** 인지 확인하세요.
 
@@ -43,10 +43,10 @@ Jekyll로 만든 정적 사이트입니다. GitHub Pages가 Jekyll을 자동으�
 - `member-order.yml`: 멤버가 추가되거나 빠지면 "멤버 순서" 목록을 맞춥니다.
 - 둘 다 `.github/scripts/members.rb`를 씁니다. 실패하면 저장소의 **Actions** 탭에 기록이 남습니다.
 
-## 정식 공개할 때
+## 도메인과 검색 노출
 
-1. `_config.yml`의 `draft: true`를 `false`로 바꿉니다. 그전까지는 검색엔진에 노출되지 않게 되어 있습니다.
-2. Settings → Pages → Custom domain에 `spa.snu.ac.kr`을 먼저 등록한 뒤, 정보화본부에 DNS 변경을 신청합니다.
+- `CNAME` 파일은 홈페이지를 `spa.snu.ac.kr`에 연결합니다. 지우거나 바꾸면 이 주소로 홈페이지가 열리지 않습니다.
+- 검색엔진에 노출되지 않게 하려면 `_config.yml`의 `draft: false`를 `true`로 바꿉니다.
 
 ## 첫 화면 장면
 
