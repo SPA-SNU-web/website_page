@@ -1,5 +1,5 @@
 ---
-title: YunCheol Shin
+title: Yuncheol Shin
 group: phd
 photo: assets/uploads/shin-yuncheol.jpg
 role: "M.S. candidate "
