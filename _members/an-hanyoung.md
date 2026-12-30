@@ -1,5 +1,5 @@
 ---
-title: An Hanyoung
+title: "Hanyoung An "
 group: phd
 photo: assets/uploads/an-hanyoung.jpg
 role: M.S. candidate
